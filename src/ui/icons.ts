@@ -4,6 +4,16 @@
  * playful; these stay crisp and consistent.
  */
 const PATHS = {
+  at: "M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm0 0v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1",
+  message: "M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1ZM8.5 11h.01M12 11h.01M15.5 11h.01",
+  smile: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM8.5 14.5s1.2 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01",
+  heart: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z",
+  landmark: "M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M3 10h18L12 4 3 10Z",
+  trophy: "M8 4h8v5a4 4 0 0 1-8 0ZM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 21h7M10 17h4v4h-4Z",
+  flag: "M5 21V4M5 4h11l-2 4 2 4H5",
+  planet: "M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM4.5 14.5c-1.6 1.9-2 3.5-1.2 4.2 1.5 1.3 6.3-1.4 10.7-5.8s7-9.2 5.7-10.6c-.8-.8-2.3-.4-4.2 1.2",
+  wifi: "M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01",
+  key: "M14.5 4a5.5 5.5 0 1 1-3.9 9.4L4 20v-3h2v-2h2l1.6-1.6A5.5 5.5 0 0 1 14.5 4ZM16 8h.01",
   camera: "M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2ZM12 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z",
   code: "M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16",
   gamepad: "M7 8h10a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.3 2.1L14 15h-4l-.7.6A3.5 3.5 0 0 1 3 13.5V12a4 4 0 0 1 4-4ZM7 10.5v3M5.5 12h3M15.5 11.5h.01M17.5 13h.01",
@@ -63,3 +73,6 @@ export function icon(name: string, filled = false): SVGSVGElement {
   svg.append(path);
   return svg;
 }
+
+/** Every icon name, so data that refers to icons by name can be checked. */
+export const ICON_NAMES = Object.keys(PATHS);

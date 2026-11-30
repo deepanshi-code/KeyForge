@@ -256,3 +256,18 @@ test("a username result opens Rate a name for that name", async ({ page }) => {
   await expect(page.getByLabel("Name to rate")).toHaveValue(first);
   await expect(page.locator("#rateResult .rate-handle")).toHaveText(first);
 });
+
+test("All tools is grouped, and a new tool sets up its generator (Wi-Fi password)", async ({ page }) => {
+  await page.goto("./#tools");
+  await expect(page.getByRole("heading", { name: /Social handles/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Passwords and keys/ })).toBeVisible();
+  await page.locator('[data-preset="wifi"]').click();
+  await expect(page).toHaveURL(/#password$/);
+  await expect(results(page)).toHaveCount(8);
+  // No symbols and no look-alike characters: easy to read out.
+  for (const value of await page.locator("#results .value").allTextContents()) {
+    expect(value).toHaveLength(16);
+    expect(value).toMatch(/^[A-Za-z0-9]+$/);
+    expect(value).not.toMatch(/[Il1O0o]/);
+  }
+});

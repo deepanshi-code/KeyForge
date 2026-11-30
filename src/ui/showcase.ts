@@ -49,7 +49,9 @@ export function startShowcase(isVisible: () => boolean): void {
   const found = findGenerator("username");
   if (!found) return;
   const username: Generator = found;
-  const tiles = PRESETS.slice(0, 6);
+  // A varied mix of jobs (handles, brands, teams, characters), not just the first few in the list.
+  const SHOWCASE_IDS = ["instagram", "startup", "team", "desi", "character", "github"];
+  const tiles = SHOWCASE_IDS.map(id => PRESETS.find(p => p.id === id)).filter((p): p is (typeof PRESETS)[number] => p !== undefined);
   let tick = 0;
 
   /** Step 1: the "What are you naming?" tiles, with one being picked. */

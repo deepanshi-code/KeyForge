@@ -902,3 +902,18 @@ body.welcome-open { overflow: hidden; }
 @media (max-width: 480px) {
   .rate-form { flex-direction: column; }
 }
+
+/* All tools, in sections. */
+.preset-groups { display: flex; flex-direction: column; gap: 36px; }
+.preset-group-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border-strong);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.preset-group-count { color: var(--faint); font-family: var(--mono); font-size: 13px; font-weight: 600; }

@@ -8,7 +8,7 @@ import { trainRanker } from "./core/rank.ts";
 import { decodeShortlist, type SharedItem } from "./core/share.ts";
 import { createSkips } from "./core/skips.ts";
 import { browserStore, createLibrary } from "./core/library.ts";
-import { type Preset, PRESETS } from "./core/presets.ts";
+import { type Preset, PRESET_GROUPS, PRESETS } from "./core/presets.ts";
 import { findGenerator, GENERATORS } from "./core/registry.ts";
 import { secureRng } from "./core/rng.ts";
 import { type Arm, createBatchStars, createStats, type ModelKind } from "./core/stats.ts";
@@ -234,7 +234,7 @@ function route(): void {
 window.addEventListener("hashchange", route);
 
 // The guided start: one card per job, each setting up the right generator and options.
-byId("presetGrid").replaceChildren(...PRESETS.map(preset => {
+function presetCard(preset: Preset): HTMLElement {
   const card = h("button", { type: "button", class: "preset-card", "data-preset": preset.id, style: `--tone:${preset.tone}` },
     h("span", { class: "preset-icon" }, icon(preset.icon)),
     h("span", { class: "preset-cat" }, `${findGenerator(preset.generatorId)?.name ?? ""} tool`),
@@ -245,6 +245,14 @@ byId("presetGrid").replaceChildren(...PRESETS.map(preset => {
   );
   card.addEventListener("click", () => openPreset(preset));
   return h("li", {}, card);
+}
+// All tools, in sections ("Social handles", "Brands and projects"…), so 20+ tools stay easy to scan.
+byId("presetGrid").replaceChildren(...PRESET_GROUPS.map(group => {
+  const presets = PRESETS.filter(p => p.group === group.id);
+  return h("section", { class: "preset-group", "aria-labelledby": `group-${group.id}` },
+    h("h2", { id: `group-${group.id}`, class: "preset-group-title" }, group.title, h("span", { class: "preset-group-count" }, String(presets.length))),
+    h("ul", { class: "preset-grid" }, ...presets.map(presetCard)),
+  );
 }));
 
 /** Opens a preset's generator with the preset's options applied. */
